@@ -30,7 +30,7 @@
       '<div class="app-head"><span class="app-tile" aria-hidden="true"></span>' +
       '<div><h3></h3><span class="meta app-ver"></span></div></div>' +
       '<p>New from AijazLabs.</p>' +
-      '<a class="btn btn-primary app-dl">Download for Windows</a>';
+      '<a class="btn btn-primary app-dl">Download</a>';
     el.querySelector("h3").textContent = label(key);
     el.querySelector(".app-tile").textContent = label(key).charAt(0);
     return el;
