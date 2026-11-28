@@ -49,7 +49,9 @@
             var m = SETUP.exec(a.name);
             if (!m) return;
             var cur = best[m[1]];
-            if (!cur || newer(m[2], cur.version)) best[m[1]] = { version: m[2], url: a.browser_download_url, size: a.size, date: rel.published_at };
+            // Releases come newest first; if the same version appears again in an older release,
+            // that older one wins, so an app's date only moves when its version changes.
+            if (!cur || !newer(cur.version, m[2])) best[m[1]] = { version: m[2], url: a.browser_download_url, size: a.size, date: rel.published_at };
           });
         });
         var latest = "";
