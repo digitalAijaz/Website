@@ -402,10 +402,15 @@ tr:last-child td { border-bottom: none; }
 .app-tile { display: grid; place-items: center; background: var(--jade-deep); color: #fff; font: 800 1.5rem var(--font-display); }
 .app-head h3 { margin-bottom: 0.15rem; }
 .app-card p { flex: 1; margin: 0.2rem 0 0.4rem; }
-.app-dl { align-self: flex-start; }
+.app-dl { align-self: center; }
 .app-status { margin-top: 0.6rem; max-width: 48rem; }
 .app-note { margin-top: 1.4rem; }
 .app-ver { display: block; white-space: pre-line; line-height: 1.5; }
 /* AijazLabs page: logo beside the heading */
 .lab-title { display: flex; align-items: center; gap: 1rem; margin-top: 0.4rem; }
 .lab-title img { width: clamp(64px, 9vw, 96px); height: auto; flex: none; }
+.app-head h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+.app-what { display: block; color: var(--jade-deep); font-weight: 600; font-size: 0.95rem; line-height: 1.3; margin-bottom: 0.15rem; }
+.app-tag { font: 600 0.7rem var(--font-body); letter-spacing: .02em; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--dawn-wash); color: #8A5A1F; border: 1px solid var(--dawn); }
+:root[data-theme="dark"] .app-tag { color: var(--dawn); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-tag { color: var(--dawn); } }
