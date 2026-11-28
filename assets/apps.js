@@ -4,7 +4,8 @@
 // highest "<App>-Setup-<version>.exe" found, so a new release replaces the old link.
 (function () {
   var API = "https://api.github.com/repos/digitalAijaz/AijazLabs-Installers/releases?per_page=100";
-  var SETUP = /^(Aijaz[A-Za-z0-9]+)-Setup-(\d+(?:\.\d+)*)\.exe$/;
+  var MAIL = "visionaijaz@gmail.com";   // feedback goes to the site's contact address
+  var SETUP =/^(Aijaz[A-Za-z0-9]+)-Setup-(\d+(?:\.\d+)*)\.exe$/;
 
   function newer(a, b) {            // true if version a > version b
     var x = a.split("."), y = b.split(".");
@@ -61,6 +62,11 @@
           var b = best[key];
           card.querySelector(".app-ver").textContent = "v" + b.version + " · " + mb(b.size) + "\nUpdated " + day(b.date);
           card.querySelector(".app-dl").href = b.url;
+          var fb = card.querySelector(".app-fb");
+          if (!fb) { fb = document.createElement("a"); fb.className = "app-fb"; fb.textContent = "Report a bug or suggest an idea"; card.appendChild(fb); }
+          var name = card.querySelector("h3").firstChild.textContent.trim();
+          fb.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("AijazLabs " + name + " " + b.version + ": feedback") +
+            "&body=" + encodeURIComponent("Bug or idea:\n\nSteps to see it (for a bug):\n\nApp version: " + b.version + "\nWindows version:\n");
           if (b.date > latest) latest = b.date;
         });
         var upd = document.getElementById("app-updated");

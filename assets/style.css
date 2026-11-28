@@ -414,3 +414,5 @@ tr:last-child td { border-bottom: none; }
 .app-tag { font: 600 0.7rem var(--font-body); letter-spacing: .02em; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--dawn-wash); color: #8A5A1F; border: 1px solid var(--dawn); }
 :root[data-theme="dark"] .app-tag { color: var(--dawn); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-tag { color: var(--dawn); } }
+.app-fb { align-self: center; font-size: 0.85rem; color: var(--pebble); margin-top: 0.1rem; }
+.app-fb:hover { color: var(--jade-deep); }
