@@ -429,13 +429,13 @@ tr:last-child td { border-bottom: none; }
 .app-act .btn .app-size:empty { display: none; }
 .app-act small { text-align: center; color: var(--pebble); font-size: 0.8rem; line-height: 1.35; }
 .app-dl { align-self: auto; }
-.btn-patch { background: var(--dawn-wash); border-color: var(--dawn); color: #7A4E16; }
-.btn-patch:hover { background: var(--dawn); color: #4A2E08; }
-:root[data-theme="dark"] .btn-patch { color: #EBCB9F; }
-:root[data-theme="dark"] .btn-patch:hover { color: #1A140C; }
+.btn-patch { background: #E3A440; border-color: #E3A440; color: #2E1C04; }
+.btn-patch:hover { background: #CF8E27; border-color: #CF8E27; color: #1F1302; }
+:root[data-theme="dark"] .btn-patch { background: #E0AE62; border-color: #E0AE62; color: #1A1208; }
+:root[data-theme="dark"] .btn-patch:hover { background: #EDC07A; border-color: #EDC07A; color: #1A1208; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .btn-patch { color: #EBCB9F; }
-  :root:not([data-theme="light"]) .btn-patch:hover { color: #1A140C; }
+  :root:not([data-theme="light"]) .btn-patch { background: #E0AE62; border-color: #E0AE62; color: #1A1208; }
+  :root:not([data-theme="light"]) .btn-patch:hover { background: #EDC07A; border-color: #EDC07A; color: #1A1208; }
 }
 .app-card .app-fb { align-self: start; justify-self: center; }
 .app-msg { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 0.4rem); z-index: 2;
