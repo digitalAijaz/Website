@@ -1,11 +1,16 @@
-// Apps page: keep every card on the newest installer.
-// The page ships with the versions known when it was last edited. On load it reads the
-// release list of digitalAijaz/AijazLabs-Installers and, for each app, swaps in the
-// highest "<App>-Setup-<version>.exe" found, so a new release replaces the old link.
+// Apps page: keep every card on the newest version.
+// The page ships with the versions known when it was last edited. On load it reads the release list of
+// digitalAijaz/AijazLabs-Installers and, for each app:
+//   * "Download full app": the highest "<App>-Setup-<version>.exe" found;
+//   * "Download patch update": "<App>-Patch-<version>-from-<base>.exe" of that same version, if there is
+//     one (it updates <base> or later); otherwise the button says that this is the latest version;
+//   * "What's new in <version>": the line "- AijazLabs <App> <version>: <text>" in that release's notes.
 (function () {
   var API = "https://api.github.com/repos/digitalAijaz/AijazLabs-Installers/releases?per_page=100";
   var MAIL = "visionaijaz@gmail.com";   // feedback goes to the site's contact address
-  var SETUP =/^(Aijaz[A-Za-z0-9]+)-Setup-(\d+(?:\.\d+)*)\.exe$/;
+  var SETUP = /^(Aijaz[A-Za-z0-9]+)-Setup-(\d+(?:\.\d+)*)\.exe$/;
+  var PATCH = /^(Aijaz[A-Za-z0-9]+)-Patch-(\d+(?:\.\d+)*)-from-(\d+(?:\.\d+)*)\.exe$/;
+  var NOTE = /^\s*-\s*AijazLabs\s+([A-Za-z0-9]+)\s+(\d+(?:\.\d+)*)\s*:\s*(.+?)\s*$/;
 
   function newer(a, b) {            // true if version a > version b
     var x = a.split("."), y = b.split(".");
@@ -30,12 +35,28 @@
     el.innerHTML =
       '<div class="app-head"><span class="app-tile" aria-hidden="true"></span>' +
       '<div><h3></h3><span class="meta app-ver"></span></div></div>' +
-      '<p>New from AijazLabs.</p>' +
-      '<a class="btn btn-primary app-dl">Download</a>';
+      '<p class="app-desc">New from AijazLabs.</p><p class="app-new"></p>' +
+      '<div class="app-act"><a class="btn btn-primary app-dl">Download full app <span class="app-size"></span></a>' +
+      '<small>For new installs and older versions.</small></div>' +
+      '<div class="app-act"><a class="btn btn-patch app-patch" href="#" data-latest>Download patch update ' +
+      '<span class="app-size"></span></a><small class="app-patch-note"></small>' +
+      '<div class="app-msg" role="status"><strong>You’re up to date</strong><span></span></div></div>';
     el.querySelector("h3").textContent = label(key);
     el.querySelector(".app-tile").textContent = label(key).charAt(0);
     return el;
   }
+
+  // "Download patch update" when there is no patch: show the "You're up to date" note instead
+  document.addEventListener("click", function (e) {
+    var open = document.querySelectorAll(".app-msg.open");
+    var b = e.target.closest && e.target.closest(".app-patch[data-latest]");
+    for (var i = 0; i < open.length; i++) {
+      if (!b || open[i].parentNode !== b.parentNode) open[i].classList.remove("open");
+    }
+    if (!b) return;
+    e.preventDefault();
+    b.parentNode.querySelector(".app-msg").classList.toggle("open");
+  });
 
   document.addEventListener("DOMContentLoaded", function () {
     var grid = document.getElementById("app-grid");
@@ -43,10 +64,19 @@
     fetch(API, { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (releases) {
-        var best = {};
+        var best = {}, patches = {}, notes = {};
         releases.forEach(function (rel) {
           if (rel.draft || rel.prerelease) return;
+          (rel.body || "").split(/\r?\n/).forEach(function (line) {
+            var n = NOTE.exec(line);
+            if (n && !notes["Aijaz" + n[1] + " " + n[2]]) notes["Aijaz" + n[1] + " " + n[2]] = n[3];
+          });
           (rel.assets || []).forEach(function (a) {
+            var p = PATCH.exec(a.name);
+            if (p) {
+              if (!patches[p[1] + " " + p[2]]) patches[p[1] + " " + p[2]] = { from: p[3], url: a.browser_download_url, size: a.size };
+              return;
+            }
             var m = SETUP.exec(a.name);
             if (!m) return;
             var cur = best[m[1]];
@@ -60,11 +90,36 @@
           var card = grid.querySelector('[data-app="' + key + '"]');
           if (!card) { card = newCard(key); grid.appendChild(card); }
           var b = best[key];
+          var name = card.querySelector("h3").firstChild.textContent.trim();
           card.querySelector(".app-ver").textContent = "v" + b.version + " · " + mb(b.size) + "\nUpdated " + day(b.date);
-          card.querySelector(".app-dl").href = b.url;
+          var dl = card.querySelector(".app-dl");
+          dl.href = b.url;
+          dl.querySelector(".app-size").textContent = "(" + mb(b.size) + ")";
+          var news = card.querySelector(".app-new"), note = notes[key + " " + b.version];
+          news.textContent = "";
+          if (note) {
+            var lead = document.createElement("b");
+            lead.textContent = "What’s new in " + b.version;
+            news.appendChild(lead);
+            news.appendChild(document.createTextNode(note));
+          }
+          var pb = card.querySelector(".app-patch"), pn = card.querySelector(".app-patch-note");
+          var patch = patches[key + " " + b.version];
+          if (patch) {
+            pb.href = patch.url;
+            pb.removeAttribute("data-latest");
+            pb.querySelector(".app-size").textContent = "(" + mb(patch.size) + ")";
+            pn.textContent = "For version " + patch.from + " or later. Keeps your settings.";
+          } else {
+            pb.href = "#";
+            pb.setAttribute("data-latest", "");
+            pb.querySelector(".app-size").textContent = "";
+            pn.textContent = "No patch available. " + b.version + " is the latest version.";
+            card.querySelector(".app-msg span").textContent = name + " " + b.version + " is the latest version, " +
+              "so there’s nothing to download. Using an older version? Download the full app instead.";
+          }
           var fb = card.querySelector(".app-fb");
           if (!fb) { fb = document.createElement("a"); fb.className = "app-fb"; fb.textContent = "Report a bug or suggest an idea"; card.appendChild(fb); }
-          var name = card.querySelector("h3").firstChild.textContent.trim();
           fb.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("AijazLabs " + name + " " + b.version + ": feedback") +
             "&body=" + encodeURIComponent("Bug or idea:\n\nSteps to see it (for a bug):\n\nApp version: " + b.version + "\nWindows version:\n");
           if (b.date > latest) latest = b.date;

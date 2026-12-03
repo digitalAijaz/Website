@@ -416,3 +416,30 @@ tr:last-child td { border-bottom: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-tag { color: var(--dawn); } }
 .app-fb { align-self: center; font-size: 0.85rem; color: var(--pebble); margin-top: 0.1rem; }
 .app-fb:hover { color: var(--jade-deep); }
+
+/* Apps page: full app and patch update */
+/* each card is 6 rows of the grid (subgrid), so descriptions and buttons line up across a row */
+.app-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0.6rem; align-content: start; }
+.app-card .app-desc { flex: none; margin: 0.2rem 0 0; }
+.app-new { flex: none; margin: 0; font-size: 0.9rem; color: var(--ink); align-self: end; }
+.app-new b { font: 700 0.72rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--jade-deep); margin-right: 0.3rem; }
+.app-act { display: grid; gap: 0.3rem; align-content: start; position: relative; }
+.app-act .btn { justify-content: center; width: 100%; box-sizing: border-box; }
+.app-act .btn .app-size { font-weight: 600; opacity: .8; }
+.app-act .btn .app-size:empty { display: none; }
+.app-act small { text-align: center; color: var(--pebble); font-size: 0.8rem; line-height: 1.35; }
+.app-dl { align-self: auto; }
+.btn-patch { background: var(--dawn-wash); border-color: var(--dawn); color: #7A4E16; }
+.btn-patch:hover { background: var(--dawn); color: #4A2E08; }
+:root[data-theme="dark"] .btn-patch { color: #EBCB9F; }
+:root[data-theme="dark"] .btn-patch:hover { color: #1A140C; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-patch { color: #EBCB9F; }
+  :root:not([data-theme="light"]) .btn-patch:hover { color: #1A140C; }
+}
+.app-card .app-fb { align-self: start; justify-self: center; }
+.app-msg { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 0.4rem); z-index: 2;
+  padding: 0.7rem 0.85rem; border-radius: 14px; border: 1px solid var(--jade); box-shadow: var(--shadow);
+  background: var(--jade-wash); color: var(--ink); font-size: 0.88rem; line-height: 1.4; text-align: left; }
+.app-msg.open { display: block; }
+.app-msg strong { display: block; font-family: var(--font-display); margin-bottom: 0.15rem; }
