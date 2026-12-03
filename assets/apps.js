@@ -8,8 +8,18 @@
 (function () {
   var API = "https://api.github.com/repos/digitalAijaz/AijazLabs-Installers/releases?per_page=100";
   var MAIL = "visionaijaz@gmail.com";   // feedback goes to the site's contact address
-  var SETUP = /^(Aijaz[A-Za-z0-9]+)-Setup-(\d+(?:\.\d+)*)\.exe$/;
-  var PATCH = /^(Aijaz[A-Za-z0-9]+)-Patch-(\d+(?:\.\d+)*)-from-(\d+(?:\.\d+)*)\.exe$/;
+  var SETUP = /^([A-Za-z0-9]+)-Setup-(\d+(?:\.\d+)*)\.exe$/;
+  var PATCH = /^([A-Za-z0-9]+)-Patch-(\d+(?:\.\d+)*)-from-(\d+(?:\.\d+)*)\.exe$/;
+  // <App> in file names and notes: the app's short name (Shot-Setup-1.2.3.exe, "- AijazLabs Zip 1.1.1: ...")
+  // or, in older releases, its id (AijazShot-Setup-1.2.1.exe) / old name ("- AijazLabs FileWrap 1.1.0: ...").
+  // Both lead to the card's data-app id. Same table as FILE_NAMES in Shared/aijaz_build.py (apps repo).
+  var IDS = { Reader: "AijazPDFMaster", VidSaver: "AijazVideoGrab", Convert: "AijazOmniConvert",
+              Markdown: "AijazMDForge", Grab: "AijazFileGrab", Booster: "AijazMemManager",
+              Tabs: "AijazTabKeeper", Zip: "AijazFileWrap", Passwords: "AijazMasterKey", Pixel: "AijazDrImage" };
+  function appId(word) {             // "Zip" / "AijazFileWrap" / "FileWrap" -> "AijazFileWrap"
+    if (IDS.hasOwnProperty(word)) return IDS[word];
+    return /^Aijaz[A-Z]/.test(word) ? word : "Aijaz" + word;
+  }
   var NOTE = /^\s*-\s*AijazLabs\s+([A-Za-z0-9]+)\s+(\d+(?:\.\d+)*)\s*:\s*(.+?)\s*$/;
 
   function newer(a, b) {            // true if version a > version b
@@ -69,20 +79,21 @@
           if (rel.draft || rel.prerelease) return;
           (rel.body || "").split(/\r?\n/).forEach(function (line) {
             var n = NOTE.exec(line);
-            if (n && !notes["Aijaz" + n[1] + " " + n[2]]) notes["Aijaz" + n[1] + " " + n[2]] = n[3];
+            if (n && !notes[appId(n[1]) + " " + n[2]]) notes[appId(n[1]) + " " + n[2]] = n[3];
           });
           (rel.assets || []).forEach(function (a) {
             var p = PATCH.exec(a.name);
             if (p) {
-              if (!patches[p[1] + " " + p[2]]) patches[p[1] + " " + p[2]] = { from: p[3], url: a.browser_download_url, size: a.size };
+              var pk = appId(p[1]) + " " + p[2];
+              if (!patches[pk]) patches[pk] = { from: p[3], url: a.browser_download_url, size: a.size };
               return;
             }
             var m = SETUP.exec(a.name);
             if (!m) return;
-            var cur = best[m[1]];
+            var id = appId(m[1]), cur = best[id];
             // Releases come newest first; if the same version appears again in an older release,
             // that older one wins, so an app's date only moves when its version changes.
-            if (!cur || !newer(cur.version, m[2])) best[m[1]] = { version: m[2], url: a.browser_download_url, size: a.size, date: rel.published_at };
+            if (!cur || !newer(cur.version, m[2])) best[id] = { version: m[2], url: a.browser_download_url, size: a.size, date: rel.published_at };
           });
         });
         var latest = "";
