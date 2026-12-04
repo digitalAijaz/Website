@@ -103,6 +103,15 @@
         Object.keys(best).forEach(function (key) {
           var card = grid.querySelector('[data-app="' + key + '"]');
           if (!card) { card = newCard(key); grid.appendChild(card); }
+          if (!card.querySelector(".app-dl")) {
+            // a "Coming soon" card whose first release is out: give it the download buttons, drop the tag
+            var fresh = newCard(key), acts = card.querySelectorAll(".app-act"), tag = card.querySelector(".app-tag");
+            for (var i = 0; i < acts.length; i++) acts[i].parentNode.removeChild(acts[i]);
+            var fbl = card.querySelector(".app-fb"), nacts = fresh.querySelectorAll(".app-act");
+            for (var j = 0; j < nacts.length; j++) card.insertBefore(nacts[j], fbl);
+            if (tag) tag.parentNode.removeChild(tag);
+            if (fbl && /Request a feature/.test(fbl.textContent)) fbl.textContent = "Report a bug or request a feature";
+          }
           var b = best[key];
           var name = card.querySelector("h3").firstChild.textContent.trim();
           card.querySelector(".app-ver").textContent = "v" + b.version + " · " + mb(b.size) + "\nUpdated " + day(b.date);
@@ -134,9 +143,9 @@
               "so there’s nothing to download. Using an older version? Download the full app instead.";
           }
           var fb = card.querySelector(".app-fb");
-          if (!fb) { fb = document.createElement("a"); fb.className = "app-fb"; fb.textContent = "Report a bug or suggest an idea"; card.appendChild(fb); }
-          fb.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(name + " " + b.version + ": feedback") +
-            "&body=" + encodeURIComponent("Bug or idea:\n\nSteps to see it (for a bug):\n\nApp version: " + b.version + "\nWindows version:\n");
+          if (!fb) { fb = document.createElement("a"); fb.className = "app-fb"; fb.textContent = "Report a bug or request a feature"; card.appendChild(fb); }
+          fb.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(name + " " + b.version + ": bug report or feature request") +
+            "&body=" + encodeURIComponent("Bug or feature request:\n\nWhat happened, or what you would like:\n\nSteps to reproduce (for a bug):\n\nApp version: " + b.version + "\nWindows version:\n");
           if (b.date > latest) latest = b.date;
         });
         var upd = document.getElementById("app-updated");
