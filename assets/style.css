@@ -444,3 +444,17 @@ tr:last-child td { border-bottom: none; }
   background: var(--jade-wash); color: var(--ink); font-size: 0.88rem; line-height: 1.4; text-align: left; }
 .app-msg.open { display: block; }
 .app-msg strong { display: block; font-family: var(--font-display); margin-bottom: 0.15rem; }
+
+/* Email links: a choice of Gmail / Outlook / email app / copy (a plain mailto: does nothing without an email app) */
+.mail-pick { border: 1px solid var(--pebble-line); border-radius: 22px; padding: 1.4rem 1.5rem 1.2rem; width: min(26rem, calc(100vw - 2rem));
+  background: var(--card); color: var(--ink); box-shadow: 0 10px 40px rgba(0,0,0,.25); font-family: var(--font-body); }
+.mail-pick:focus { outline: none; }
+.mail-pick::backdrop { background: rgba(10, 16, 14, .45); }
+.mail-pick h3 { margin: 0 2rem 0.3rem 0; font-family: var(--font-display); font-size: 1.15rem; }
+.mail-pick p { margin: 0 0 1rem; color: var(--pebble); font-size: 0.92rem; overflow-wrap: anywhere; }
+.mail-pick .mail-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.mail-pick .mail-opts .btn { justify-content: center; width: 100%; }
+.mail-pick .mail-x { position: absolute; top: 0.8rem; right: 0.9rem; width: 2rem; height: 2rem; border-radius: 50%;
+  border: 0; background: transparent; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.mail-pick .mail-x:hover { background: var(--pebble-pale); }
+.mail-pick small { display: block; margin-top: 0.8rem; color: var(--pebble); font-size: 0.8rem; }

@@ -1,4 +1,4 @@
-// Theme toggle, mobile menu, copy-email button.
+// Theme toggle, mobile menu, copy-email button, email-link choices.
 (function () {
   var root = document.documentElement;
   try {
@@ -102,6 +102,68 @@
       document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
       playIfVideo();
       start();
+    });
+
+    // Email links: a plain mailto: link does nothing on a PC without an email app (Gmail in the browser,
+    // for example), so offer Gmail, Outlook.com, the email app, or copying the address.
+    var mailBox = null, mailData = null;
+    function parseMail(href) {
+      var q = href.slice(7).split("?"), out = { to: decodeURIComponent(q[0]), subject: "", body: "" };
+      (q[1] || "").split("&").forEach(function (kv) {
+        var i = kv.indexOf("=");
+        if (i < 0) return;
+        var k = kv.slice(0, i).toLowerCase(), v = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " "));
+        if (k === "subject" || k === "body") out[k] = v;
+      });
+      return out;
+    }
+    function enc(v) { return encodeURIComponent(v); }
+    function mailDialog() {
+      if (mailBox) return mailBox;
+      mailBox = document.createElement("dialog");
+      mailBox.className = "mail-pick";
+      mailBox.tabIndex = -1;
+      mailBox.innerHTML =
+        '<button type="button" class="mail-x" aria-label="Close">✕</button>' +
+        '<h3>Send by email</h3><p class="mail-to"></p>' +
+        '<div class="mail-opts">' +
+        '<a class="btn btn-primary" data-mail="gmail" target="_blank" rel="noopener">Gmail</a>' +
+        '<a class="btn btn-primary" data-mail="outlook" target="_blank" rel="noopener">Outlook.com</a>' +
+        '<a class="btn btn-ghost" data-mail="app">Email app</a>' +
+        '<button type="button" class="btn btn-ghost" data-mail="copy">Copy address</button></div>' +
+        '<small>Gmail and Outlook.com open in a new tab with the message filled in.</small>';
+      document.body.appendChild(mailBox);
+      mailBox.querySelector(".mail-x").addEventListener("click", function () { mailBox.close(); });
+      mailBox.addEventListener("click", function (e) {           // a click on the dimmed page closes it
+        if (e.target === mailBox) {
+          var r = mailBox.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) mailBox.close();
+        }
+      });
+      mailBox.querySelectorAll("a[data-mail]").forEach(function (a) {
+        a.addEventListener("click", function () { setTimeout(function () { mailBox.close(); }, 50); });
+      });
+      var copy = mailBox.querySelector('[data-mail="copy"]');
+      copy.addEventListener("click", function () {
+        function done(msg) { copy.textContent = msg; setTimeout(function () { copy.textContent = "Copy address"; }, 1800); }
+        if (navigator.clipboard) navigator.clipboard.writeText(mailData.to).then(function () { done("Copied"); }, function () { done(mailData.to); });
+        else done(mailData.to);
+      });
+      return mailBox;
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+      if (!a || !window.HTMLDialogElement || (mailBox && mailBox.contains(a))) return;
+      e.preventDefault();
+      var m = mailData = parseMail(a.getAttribute("href")), box = mailDialog();
+      box.querySelector(".mail-to").textContent = "To " + m.to + (m.subject ? "  ·  " + m.subject : "");
+      box.querySelector('[data-mail="gmail"]').href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + enc(m.to) +
+        "&su=" + enc(m.subject) + "&body=" + enc(m.body);
+      box.querySelector('[data-mail="outlook"]').href = "https://outlook.live.com/mail/0/deeplink/compose?to=" + enc(m.to) +
+        "&subject=" + enc(m.subject) + "&body=" + enc(m.body);
+      box.querySelector('[data-mail="app"]').href = a.getAttribute("href");
+      box.showModal();
+      box.focus();                                  // no focus ring on the close button
     });
 
     var y = document.getElementById("year");
