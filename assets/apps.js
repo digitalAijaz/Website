@@ -1,16 +1,19 @@
 // Apps page: keep every card on the newest version.
 // The page ships with the versions known when it was last edited. On load it reads the release list of
 // digitalAijaz/AijazLabs-Installers and, for each app:
-//   * "Download full app": the highest "<App>-Setup-<version>.exe" found;
-//   * "Download patch update": "<App>-Patch-<version>-from-<base>.exe" of that same version, if there is
-//     one (it updates <base> or later); otherwise the button says that this is the latest version;
-//   * "What's new in <version>": the line "- AijazLabs <App> <version>: <text>" in that release's notes.
+//   * "Download full app": the highest "<App>-<version>.exe" found;
+//   * "Download patch update": "<App>-<version>-patch.exe" of that same version, if there is one;
+//     otherwise the button says that this is the latest version;
+//   * "What's new in <version>": the line "- <App> <version>: <text>" in that release's notes.
+// Older releases are named <App>-Setup-<version>.exe / <App>-Patch-<version>-from-<base>.exe and their
+// notes say "- AijazLabs <App> <version>: <text>"; those are read too.
 (function () {
   var API = "https://api.github.com/repos/digitalAijaz/AijazLabs-Installers/releases?per_page=100";
   var MAIL = "visionaijaz@gmail.com";   // feedback goes to the site's contact address
-  var SETUP = /^([A-Za-z0-9]+)-Setup-(\d+(?:\.\d+)*)\.exe$/;
-  var PATCH = /^([A-Za-z0-9]+)-Patch-(\d+(?:\.\d+)*)-from-(\d+(?:\.\d+)*)\.exe$/;
-  // <App> in file names and notes: the app's short name (Shot-Setup-1.2.3.exe, "- AijazLabs Zip 1.1.1: ...")
+  var SETUP = /^([A-Za-z0-9]+)-(?:Setup-)?(\d+(?:\.\d+)*)\.exe$/;
+  // new: Shot-2.1.1-patch.exe (groups 1, 4); older: Shot-Patch-1.2.3-from-1.2.2.exe (groups 1, 2, 3)
+  var PATCH = /^([A-Za-z0-9]+)-(?:Patch-(\d+(?:\.\d+)*)-from-(\d+(?:\.\d+)*)|(\d+(?:\.\d+)*)-patch)\.exe$/;
+  // <App> in file names and notes: the app's name (Shot-2.1.1.exe, "- Zip 1.1.2: ...")
   // or, in older releases, its id (AijazShot-Setup-1.2.1.exe) / old name ("- AijazLabs FileWrap 1.1.0: ...").
   // Both lead to the card's data-app id. Same table as FILE_NAMES in Shared/aijaz_build.py (apps repo).
   var IDS = { Reader: "AijazPDFMaster", VidSaver: "AijazVideoGrab", Convert: "AijazOmniConvert",
@@ -20,7 +23,7 @@
     if (IDS.hasOwnProperty(word)) return IDS[word];
     return /^Aijaz[A-Z]/.test(word) ? word : "Aijaz" + word;
   }
-  var NOTE = /^\s*-\s*AijazLabs\s+([A-Za-z0-9]+)\s+(\d+(?:\.\d+)*)\s*:\s*(.+?)\s*$/;
+  var NOTE = /^\s*-\s*(?:AijazLabs\s+)?([A-Za-z0-9]+)\s+(\d+(?:\.\d+)*)\s*:\s*(.+?)\s*$/;
 
   function newer(a, b) {            // true if version a > version b
     var x = a.split("."), y = b.split(".");
@@ -84,8 +87,8 @@
           (rel.assets || []).forEach(function (a) {
             var p = PATCH.exec(a.name);
             if (p) {
-              var pk = appId(p[1]) + " " + p[2];
-              if (!patches[pk]) patches[pk] = { from: p[3], url: a.browser_download_url, size: a.size };
+              var pk = appId(p[1]) + " " + (p[2] || p[4]);
+              if (!patches[pk]) patches[pk] = { from: p[3] || "", url: a.browser_download_url, size: a.size };
               return;
             }
             var m = SETUP.exec(a.name);
@@ -120,7 +123,8 @@
             pb.href = patch.url;
             pb.removeAttribute("data-latest");
             pb.querySelector(".app-size").textContent = "(" + mb(patch.size) + ")";
-            pn.textContent = "For version " + patch.from + " or later. Keeps your settings.";
+            pn.textContent = (patch.from ? "For version " + patch.from + " or later. " :
+                              "A small update for the installed app. ") + "Keeps your settings.";
           } else {
             pb.href = "#";
             pb.setAttribute("data-latest", "");
@@ -131,7 +135,7 @@
           }
           var fb = card.querySelector(".app-fb");
           if (!fb) { fb = document.createElement("a"); fb.className = "app-fb"; fb.textContent = "Report a bug or suggest an idea"; card.appendChild(fb); }
-          fb.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("AijazLabs " + name + " " + b.version + ": feedback") +
+          fb.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(name + " " + b.version + ": feedback") +
             "&body=" + encodeURIComponent("Bug or idea:\n\nSteps to see it (for a bug):\n\nApp version: " + b.version + "\nWindows version:\n");
           if (b.date > latest) latest = b.date;
         });
