@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a bug or request a feature · AijazLabs</title>
+<meta name="description" content="Report a bug or request a feature for an AijazLabs Windows app.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=30">
+<script src="assets/site.js?v=8"></script>
+<script src="assets/support.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark">Aijaz</span></a>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="research.html">Research &amp; Projects</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="skills.html">Education &amp; Skills</a></li>
+      <li><a href="apps.html" aria-current="page">AijazLabs</a></li>
+      <li><a class="cv-link" href="assets/Aijaz-Siddiqui-CV.pdf">Download CV</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Support · AijazLabs</span>
+      <h1>Report a bug or request a feature</h1>
+      <p>Tell me what went wrong or what you would like an app to do. It takes a minute, and every message is read.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <form class="card support-form" id="support-form" novalidate>
+        <fieldset class="seg" aria-label="What is it about?">
+          <label><input type="radio" name="kind" value="bug" checked><span>Bug report</span></label>
+          <label><input type="radio" name="kind" value="feature"><span>Feature request</span></label>
+        </fieldset>
+
+        <div class="f-row">
+          <label class="f">App
+            <select name="app" id="f-app" required>
+              <option value="">Choose an app</option>
+              <option>Booster</option><option>Cinema</option><option>Convert</option><option>Cut</option>
+              <option>Ecosystem</option><option>Find</option><option>Grab</option><option>Markdown</option>
+              <option>Notes</option><option>Passwords</option><option>Pixel</option><option>Plotter</option>
+              <option>Reader</option><option>Reclaim</option><option>Shot</option><option>Tabs</option>
+              <option>Vault</option><option>VidSaver</option><option>Zip</option>
+              <option value="Other">Other / the website</option>
+            </select>
+          </label>
+          <label class="f"><span>App version <small>(optional)</small></span>
+            <input name="version" id="f-version" placeholder="e.g. 1.2.3" autocomplete="off">
+          </label>
+          <label class="f" data-for="bug">Windows
+            <select name="windows">
+              <option>Windows 11</option><option>Windows 10</option><option>Not sure</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="f" data-for="bug">What happened?
+          <textarea name="happened" rows="4" placeholder="Describe the problem, and any error message you saw." data-required></textarea>
+        </label>
+        <label class="f" data-for="bug"><span>What did you expect? <small>(optional)</small></span>
+          <textarea name="expected" rows="2"></textarea>
+        </label>
+        <label class="f" data-for="bug"><span>Steps to reproduce <small>(optional)</small></span>
+          <textarea name="steps" rows="3" placeholder="1. Open ...&#10;2. Click ...&#10;3. ..."></textarea>
+        </label>
+
+        <label class="f" data-for="feature" hidden>What would you like?
+          <textarea name="wish" rows="4" placeholder="The feature or change you have in mind." data-required></textarea>
+        </label>
+        <label class="f" data-for="feature" hidden><span>How would it help you? <small>(optional)</small></span>
+          <textarea name="why" rows="3"></textarea>
+        </label>
+
+        <div class="f-row">
+          <label class="f"><span>Your name <small>(optional)</small></span>
+            <input name="name" autocomplete="name">
+          </label>
+          <label class="f"><span>Your email <small>(optional, for a reply)</small></span>
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </label>
+        </div>
+        <input type="checkbox" name="botcheck" class="f-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="f-send">
+          <button class="btn btn-primary" type="submit" id="f-submit">Send</button>
+          <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="f-note">Your message goes straight to me by email. Your email address is used only to reply to you.</p>
+      </form>
+
+      <div class="card support-done" id="support-done" hidden>
+        <h2>Thank you!</h2>
+        <p>Your message was sent. If you gave your email address, I will reply there.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="apps.html">Back to the apps</a>
+          <button class="btn btn-ghost" type="button" id="f-again">Send another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Dr. Mohd Aijaz Siddiqui</span>
+    <span><a href="mailto:visionaijaz@gmail.com">visionaijaz@gmail.com</a> · <a href="https://www.linkedin.com/in/eraijaz/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/digitalAijaz" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

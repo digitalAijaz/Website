@@ -9,7 +9,6 @@
 // notes say "- AijazLabs <App> <version>: <text>"; those are read too.
 (function () {
   var API = "https://api.github.com/repos/digitalAijaz/AijazLabs-Installers/releases?per_page=100";
-  var MAIL = "visionaijaz@gmail.com";   // feedback goes to the site's contact address
   var SETUP = /^([A-Za-z0-9]+)-(?:Setup-)?(\d+(?:\.\d+)*)\.exe$/;
   // new: Shot-2.1.1-patch.exe (groups 1, 4); older: Shot-Patch-1.2.3-from-1.2.2.exe (groups 1, 2, 3)
   var PATCH = /^([A-Za-z0-9]+)-(?:Patch-(\d+(?:\.\d+)*)-from-(\d+(?:\.\d+)*)|(\d+(?:\.\d+)*)-patch)\.exe$/;
@@ -144,8 +143,7 @@
           }
           var fb = card.querySelector(".app-fb");
           if (!fb) { fb = document.createElement("a"); fb.className = "app-fb"; fb.textContent = "Report a bug or request a feature"; card.appendChild(fb); }
-          fb.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(name + " " + b.version + ": bug report or feature request") +
-            "&body=" + encodeURIComponent("Bug or feature request:\n\nWhat happened, or what you would like:\n\nSteps to reproduce (for a bug):\n\nApp version: " + b.version + "\nWindows version:\n");
+          fb.href = "support.html?app=" + encodeURIComponent(name) + "&v=" + encodeURIComponent(b.version);
           if (b.date > latest) latest = b.date;
         });
         var upd = document.getElementById("app-updated");
