@@ -488,3 +488,22 @@ tr:last-child td { border-bottom: none; }
 .support-form .f-note { margin: 0; font-size: 0.85rem; color: var(--pebble); }
 .support-done h2 { margin: 0; }
 .support-done p { margin: 0; color: var(--pebble); }
+
+/* Apps page: Ecosystem "Start here" card above the grid */
+.app-feature { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.6rem; padding: 1.6rem 1.8rem;
+  border: 2px solid var(--jade); background: linear-gradient(135deg, var(--jade-wash), var(--card) 60%); margin-bottom: 2rem; }
+.app-feature .feat-main, .app-feature .feat-side { display: grid; gap: 0.7rem; align-content: start; }
+.app-feature .feat-side { align-content: center; }
+.feat-tag { justify-self: start; font: 700 0.72rem var(--font-body); letter-spacing: .06em; text-transform: uppercase;
+  padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--jade); color: #fff; }
+:root[data-theme="dark"] .feat-tag { color: #0E1513; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feat-tag { color: #0E1513; } }
+.app-feature h3 { font-size: var(--step-2); }
+.app-feature .app-desc { font-size: 1.05rem; }
+.feat-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.feat-points li { background: var(--card); border: 1px solid var(--pebble-line); border-radius: 14px; padding: 0.7rem 0.85rem; font-size: 0.9rem; line-height: 1.4; }
+.feat-points b { display: block; color: var(--jade-deep); font-family: var(--font-display); margin-bottom: 0.2rem; }
+.app-feature .app-fb { justify-self: center; }
+.grid-head { margin: 0 0 1rem; font-size: var(--step-1); }
+@media (max-width: 900px) { .app-feature { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .feat-points { grid-template-columns: 1fr; } .app-feature { padding: 1.2rem; } }

@@ -100,7 +100,7 @@
         });
         var latest = "";
         Object.keys(best).forEach(function (key) {
-          var card = grid.querySelector('[data-app="' + key + '"]');
+          var card = document.querySelector('[data-app="' + key + '"]');
           if (!card) { card = newCard(key); grid.appendChild(card); }
           if (!card.querySelector(".app-dl")) {
             // a "Coming soon" card whose first release is out: give it the download buttons, drop the tag
@@ -138,6 +138,12 @@
             pb.setAttribute("data-latest", "");
             pb.querySelector(".app-size").textContent = "";
             pn.textContent = "No patch available. " + b.version + " is the latest version.";
+            if (!card.querySelector(".app-msg")) {     // a card that shipped with a patch has no message yet
+              var msg = document.createElement("div");
+              msg.className = "app-msg"; msg.setAttribute("role", "status");
+              msg.innerHTML = "<strong>You’re up to date</strong><span></span>";
+              pb.parentNode.appendChild(msg);
+            }
             card.querySelector(".app-msg span").textContent = name + " " + b.version + " is the latest version, " +
               "so there’s nothing to download. Using an older version? Download the full app instead.";
           }
