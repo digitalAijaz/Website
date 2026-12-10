@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research &amp; Projects · Aijaz Siddiqui</title>
 <meta name="description" content="Research and projects of Dr. Mohd Aijaz Siddiqui: UAV vision autonomy, IISc Maya-Manav digital human model, sensing-based stability and the Unified Effort Measure.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=30">
-<script src="assets/site.js?v=8"></script>
+<link rel="stylesheet" href="assets/style.css?v=33">
+<script src="assets/site.js?v=10"></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="index.html"><span class="brand-mark">Aijaz</span></a>
     <div class="nav-tools">
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
-      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"></button>
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"></button>
     </div>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
@@ -32,10 +34,9 @@
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero page-hero">
     <div class="wrap">
-      <span class="eyebrow">Drones · Digital humans · Ergonomics</span>
       <h1>Research &amp; Projects</h1>
       <p>Two threads run through my work: drones that respond to people, and models that predict how people move, balance and tire.</p>
     </div>
@@ -44,8 +45,8 @@
   <section class="block" id="uav">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">IIT (ISM) Dhanbad · 2025 – present</span>
         <h2>UAV systems</h2>
+        <p class="context-line">IIT (ISM) Dhanbad · 2025 – present</p>
         <p>Drone systems my team at the Drone Electronics Lab, IIT (ISM) Dhanbad, has taken from concept to flight under the MeitY-SwaYaan programme.</p>
       </div>
       <div class="grid-2">
@@ -71,10 +72,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous"></button>
               <p class="slide-caption" aria-live="polite">Field flight test of the gesture-controlled drone.</p>
               <span class="slide-count">1 / 5</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next"></button>
             </div>
           </div>
           <p>A wearable controller that reads hand tilt and sends roll, pitch and throttle commands to a Pixhawk drone over ESP-NOW and MAVLink. First flight completed, with sub-millisecond average link latency.</p>
@@ -82,7 +83,7 @@
         </article>
         <article class="card">
           <span class="meta">Airframe and avionics</span>
-          <h3>Hybrid fixed-wing VTOL Drone</h3>
+          <h3>Hybrid fixed-wing VTOL drone</h3>
           <div class="slideshow" data-interval="4500" aria-roledescription="carousel" aria-label="Hybrid VTOL drone videos and figures">
             <div class="slides slides-wide">
               <figure class="slide is-active" data-caption="Night flight test: vertical take-off of the hybrid VTOL.">
@@ -105,10 +106,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous"></button>
               <p class="slide-caption" aria-live="polite">Night flight test: vertical take-off of the hybrid VTOL.</p>
               <span class="slide-count">1 / 6</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next"></button>
             </div>
           </div>
           <p>A 1.2 m, 4 kg QuadPlane that takes off like a multirotor and cruises like an aircraft. Designed for 3D printing with carbon-fibre spars, then integrated with Cube Orange+ avionics and ArduPlane.</p>
@@ -136,10 +137,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous"></button>
               <p class="slide-caption" aria-live="polite">Outdoor flight test of a quadcopter running the custom flight controller.</p>
               <span class="slide-count">1 / 5</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next"></button>
             </div>
           </div>
           <p>A low-cost flight controller built on an STM32 with IMU, barometer, compass and GPS, running INAV firmware. It gives the lab an open platform for teaching and experiments.</p>
@@ -167,10 +168,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous screenshot">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous screenshot"></button>
               <p class="slide-caption" aria-live="polite">Home screen with the six design modules.</p>
               <span class="slide-count">1 / 5</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next screenshot">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next screenshot"></button>
             </div>
           </div>
           <p>Software that sizes propellers from a thrust target using blade-element momentum theory and matches motors and batteries. Its predictions were checked against three real flights.</p>
@@ -201,10 +202,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous"></button>
               <p class="slide-caption" aria-live="polite">How flight logs are collected: DataFlash on the SD card and telemetry over the radio link.</p>
               <span class="slide-count">1 / 6</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next"></button>
             </div>
           </div>
           <p>Reconstructed a crash from flight logs across twelve flights, and built a GPS-free landing pipeline that guides the drone onto ArUco markers.</p>
@@ -223,10 +224,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous"></button>
               <p class="slide-caption" aria-live="polite">Vision-based person tracking on a programmable drone, tested indoors.</p>
               <span class="slide-count">1 / 2</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next"></button>
             </div>
           </div>
           <p>The lab's first vision capabilities: face detection, gesture control, visual odometry and surveillance. These are now used in teaching and in defence training.</p>
@@ -239,8 +240,8 @@
   <section class="block" id="dhm">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">IISc Bangalore · PhD 2017 – 2026</span>
         <h2>Natural posturing of digital humans</h2>
+        <p class="context-line">IISc Bangalore · PhD 2017 – 2026</p>
         <p>Digital human models usually borrow balance and motion rules from robot arms. My thesis replaces them with what a person can sense, so simulated workers stay stable, comfortable and effort-efficient at every step of a task.</p>
       </div>
       <div class="grid-2">
@@ -272,10 +273,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure"></button>
               <p class="slide-caption" aria-live="polite">Valid (green) and invalid (red) centre-of-pressure regions for four contact layouts.</p>
               <span class="slide-count">1 / 7</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure"></button>
             </div>
           </div>
           <p>Support reaction forces at each contact point are estimated with Global Mean Value coordinates and a star-polygon strategy. Two continuous measures, the Subjective Stability Measure and the Subjective Discomfort Measure, replace the stable/unstable yes-or-no.</p>
@@ -309,10 +310,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure"></button>
               <p class="slide-caption" aria-live="polite">The model as Body and Mind: sensing, perception and cognition drive the actions that move the joints.</p>
               <span class="slide-count">1 / 7</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure"></button>
             </div>
           </div>
           <p>A Sense–Perceive–Cognize–Act loop moves the body toward a goal step by step, so every intermediate posture is stable, comfortable and feasible. Joint-space partitioning gives distal joints the reach and proximal joints the balance, and perceptual bias in distance and limb sense is built in.</p>
@@ -340,10 +341,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure"></button>
               <p class="slide-caption" aria-live="polite">Effort maps for normal feet and for a weak left big toe. The weakness raises effort on the affected side.</p>
               <span class="slide-count">1 / 5</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure"></button>
             </div>
           </div>
           <p>Joint effort and support discomfort are combined into one measure, then mapped over a sampled grid of hand positions. The maps show low-, moderate- and high-effort zones for reach and pick-and-place tasks under different loads.</p>
@@ -374,10 +375,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure"></button>
               <p class="slide-caption" aria-live="polite">Effort along a path: the preferred path keeps total effort (the area under the curve) low and within the effort budget.</p>
               <span class="slide-count">1 / 6</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure"></button>
             </div>
           </div>
           <p>Treating effort as the integral over a whole motion explains why natural hand paths curve. Optimised paths used 8–11% less total effort than straight-line paths.</p>
@@ -390,8 +391,8 @@
   <section class="block" id="mayamanav">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">2026 – present</span>
         <h2>MayaManav, re-engineered</h2>
+        <p class="context-line">2026 – present</p>
         <p>Maya-Manav is the digital human built at IISc: a computer model of the human body that predicts how a person stands, bends and reaches, whether they stay balanced, and how hard their joints have to work. With such a model, designers can check a workstation, a tool or a product for comfort and safety before anything is built. After my PhD I rebuilt it from the ground up as modern, fully tested software, and gave it a new interactive interface.</p>
       </div>
       <div class="grid-2">
@@ -434,10 +435,10 @@
               </figure>
             </div>
             <div class="slide-bar">
-              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure">‹</button>
+              <button class="slide-btn" type="button" data-dir="-1" aria-label="Previous figure"></button>
               <p class="slide-caption" aria-live="polite">Reaching for a low point in front: the digital human first looks at the target, then bends its hips and knees, keeping its balance throughout.</p>
               <span class="slide-count">1 / 11</span>
-              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure">›</button>
+              <button class="slide-btn" type="button" data-dir="1" aria-label="Next figure"></button>
             </div>
           </div>
           <ul>
@@ -480,7 +481,6 @@
   <section class="block">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Earlier work</span>
         <h2>Other projects</h2>
       </div>
       <div class="table-wrap">

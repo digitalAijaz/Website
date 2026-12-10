@@ -16,7 +16,6 @@
     var themeBtn = document.getElementById("theme-toggle");
     function paint() {
       if (!themeBtn) return;
-      themeBtn.textContent = isDark() ? "☀" : "☾";
       themeBtn.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme");
     }
     paint();
@@ -29,10 +28,20 @@
 
     var menuBtn = document.getElementById("menu-toggle");
     var links = document.getElementById("nav-links");
-    if (menuBtn && links) menuBtn.addEventListener("click", function () {
-      var open = links.classList.toggle("open");
+    function setMenu(open) {
+      links.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    if (menuBtn && links) {
+      menuBtn.addEventListener("click", function () { setMenu(!links.classList.contains("open")); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && links.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+      });
+      document.addEventListener("click", function (e) {           // the menu lies over the page: a click beside it closes it
+        if (links.classList.contains("open") && !e.target.closest(".site-header")) setMenu(false);
+      });
+    }
 
     document.querySelectorAll("[data-copy]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -124,7 +133,7 @@
       mailBox.className = "mail-pick";
       mailBox.tabIndex = -1;
       mailBox.innerHTML =
-        '<button type="button" class="mail-x" aria-label="Close">✕</button>' +
+        '<button type="button" class="mail-x" aria-label="Close"></button>' +
         '<h3>Send by email</h3><p class="mail-to"></p>' +
         '<div class="mail-opts">' +
         '<a class="btn btn-primary" data-mail="gmail" target="_blank" rel="noopener">Gmail</a>' +

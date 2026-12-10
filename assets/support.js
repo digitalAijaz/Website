@@ -87,7 +87,7 @@
         })
         .catch(function () {
           submit.disabled = false;
-          say("It could not be sent - check your internet connection and try again.", true);
+          say("It could not be sent. Check your internet connection and try again.", true);
         });
     });
 
