@@ -39,6 +39,15 @@
     showKind();
 
     function say(text, bad) { status.textContent = text; status.classList.toggle("bad", !!bad); }
+    // a failed send still leaves a way to reach him; the typed text stays in the form
+    function fail(text) {
+      say(text, true);
+      var a = document.createElement("a");
+      a.href = "mailto:visionaijaz@gmail.com?subject=" + encodeURIComponent("AijazLabs support");
+      a.textContent = "email visionaijaz@gmail.com";
+      status.appendChild(a);
+      status.appendChild(document.createTextNode("."));
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -79,15 +88,16 @@
           if (res.ok && res.j.success !== false) {
             form.hidden = true;
             done.hidden = false;
-            done.scrollIntoView({ behavior: "smooth", block: "center" });
+            var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            done.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
           } else {
-            say("It could not be sent (" + ((res.j && res.j.message) || "server error") +
-                "). Please try again in a moment.", true);
+            if (res.j && res.j.message) console.warn("Support form:", res.j.message);
+            fail("It could not be sent. Please try again in a moment, or ");
           }
         })
         .catch(function () {
           submit.disabled = false;
-          say("It could not be sent. Check your internet connection and try again.", true);
+          fail("It could not be sent. Check your internet connection and try again, or ");
         });
     });
 

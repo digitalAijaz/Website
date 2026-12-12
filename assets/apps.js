@@ -112,6 +112,7 @@
             if (fbl && /Request a feature/.test(fbl.textContent)) fbl.textContent = "Report a bug or request a feature";
           }
           var b = best[key];
+          var shipped = (card.querySelector(".app-ver").textContent.match(/v(\d+(?:\.\d+)*)/) || [])[1];
           var name = card.querySelector("h3").firstChild.textContent.trim();
           card.querySelector(".app-ver").textContent = "v" + b.version + " · " + mb(b.size) + "\nUpdated " + day(b.date);
           var dl = card.querySelector(".app-dl");
@@ -131,8 +132,10 @@
             pb.href = patch.url;
             pb.removeAttribute("data-latest");
             pb.querySelector(".app-size").textContent = "(" + mb(patch.size) + ")";
-            pn.textContent = (patch.from ? "For version " + patch.from + " or later. " :
-                              "A small update for the installed app. ") + "Keeps your settings.";
+            // new patch file names carry no base version: keep the one written in the page for the same version
+            var written = shipped === b.version && /For version/.test(pn.textContent);
+            if (patch.from) pn.textContent = "For version " + patch.from + " or later. Keeps your settings.";
+            else if (!written) pn.textContent = "A small update for the installed app. Keeps your settings.";
           } else {
             pb.href = "#";
             pb.setAttribute("data-latest", "");

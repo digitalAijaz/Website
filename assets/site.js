@@ -54,14 +54,16 @@
       });
     });
 
-    // Looping slideshows: <div class="slideshow" data-interval="ms"> with .slide figures
-    // Slideshows run even with "reduce motion" on: the stylesheet then drops the cross-fade, so slides swap without animation
+    // Looping slideshows: <div class="slideshow" data-interval="ms"> with .slide figures.
+    // A pause/play button is added to every show. With "reduce motion" on, shows start paused and
+    // only move when the visitor asks. A show off screen, or in a hidden tab, stops and pauses its video.
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.querySelectorAll(".slideshow").forEach(function (show) {
       var slides = show.querySelectorAll(".slide");
       var caption = show.querySelector(".slide-caption");
       var count = show.querySelector(".slide-count");
       var interval = parseInt(show.getAttribute("data-interval"), 10) || 4500;
-      var i = 0, timer = null, paused = false;
+      var i = 0, timer = null, hover = false, stopped = reduceMotion, visible = true;
       if (slides.length < 2) return;
       // Images marked data-src load only when their slide (or the next one) is about to show
       function prime(k) {
@@ -69,21 +71,35 @@
         if (img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); }
       }
       prime(0); prime(1);
+
+      var bar = show.querySelector(".slide-bar"), toggle = null;
+      if (bar) {
+        toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "slide-btn slide-toggle";
+        bar.appendChild(toggle);
+        toggle.addEventListener("click", function () { stopped = !stopped; paint(); stopped ? halt() : resume(); });
+      }
+      function paint() {
+        if (!toggle) return;
+        toggle.setAttribute("aria-label", stopped ? "Play slideshow" : "Pause slideshow");
+        toggle.setAttribute("data-state", stopped ? "paused" : "playing");
+      }
+      paint();
+
+      function running() { return !stopped && !hover && visible && !document.hidden; }
       // A video slide plays to the end, then the show moves on; leaving it pauses the video
       function videoOf(k) { return slides[k].querySelector("video"); }
-      function playIfVideo() {
-        var v = videoOf(i);
-        if (!v) return;
-        try { v.currentTime = 0; } catch (e) {}
+      function playVideo(v) {
         var at = i;
         // If the browser blocks playback, show the poster for one interval and move on
         var p = v.play(); if (p && p.catch) p.catch(function () {
-          setTimeout(function () { if (at === i && !paused && !document.hidden) { go(i + 1); start(); } }, interval);
+          setTimeout(function () { if (at === i && running()) { go(i + 1); startTimer(); } }, interval);
         });
       }
       slides.forEach(function (s, k) {
         var v = s.querySelector("video");
-        if (v) v.addEventListener("ended", function () { if (k === i && !paused) { go(i + 1); start(); } });
+        if (v) v.addEventListener("ended", function () { if (k === i && running()) { go(i + 1); startTimer(); } });
       });
       function go(n) {
         var old = videoOf(i); if (old) old.pause();
@@ -91,26 +107,50 @@
         i = (n + slides.length) % slides.length;
         prime(i); prime(i + 1);
         slides[i].classList.add("is-active");
-        if (caption) caption.textContent = slides[i].getAttribute("data-caption") || "";
+        if (caption) {
+          caption.textContent = slides[i].getAttribute("data-caption") || "";
+          // the caption fades in with its slide instead of jumping (opacity only, so it stays under reduced motion)
+          if (caption.animate) caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+        }
         if (count) count.textContent = (i + 1) + " / " + slides.length;
-        playIfVideo();
+        var v = videoOf(i);
+        if (v && running()) { try { v.currentTime = 0; } catch (e) {} playVideo(v); }
       }
-      function start() {
-        stop();
-        if (paused || videoOf(i)) return;   // videos advance on "ended"
-        timer = setInterval(function () { go(i + 1); if (videoOf(i)) stop(); }, interval);
+      function startTimer() {
+        stopTimer();
+        if (!running() || videoOf(i)) return;   // videos advance on "ended"
+        timer = setInterval(function () { go(i + 1); if (videoOf(i)) stopTimer(); }, interval);
       }
-      function stop() { if (timer) { clearInterval(timer); timer = null; } }
-      show.querySelectorAll(".slide-btn").forEach(function (b) {
-        b.addEventListener("click", function () { go(i + parseInt(b.getAttribute("data-dir"), 10)); start(); });
+      function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+      function halt() { stopTimer(); var v = videoOf(i); if (v) v.pause(); }
+      function resume() {
+        if (!running()) return;
+        var v = videoOf(i);
+        if (!v) return startTimer();
+        if (v.ended) { go(i + 1); startTimer(); } else playVideo(v);
+      }
+
+      show.querySelectorAll(".slide-btn[data-dir]").forEach(function (b) {
+        b.addEventListener("click", function () { go(i + parseInt(b.getAttribute("data-dir"), 10)); startTimer(); });
       });
-      show.addEventListener("mouseenter", function () { paused = true; stop(); });
-      show.addEventListener("mouseleave", function () { paused = false; start(); });
-      show.addEventListener("focusin", function () { paused = true; stop(); });
-      show.addEventListener("focusout", function () { paused = false; start(); });
-      document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
-      playIfVideo();
-      start();
+      show.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        if (e.target.closest && e.target.closest("video")) return;   // the video's own controls seek with arrows
+        e.preventDefault();
+        go(i + (e.key === "ArrowRight" ? 1 : -1)); startTimer();
+      });
+      // hovering or focusing holds the current slide; a playing video carries on
+      show.addEventListener("mouseenter", function () { hover = true; stopTimer(); });
+      show.addEventListener("mouseleave", function () { hover = false; resume(); });
+      show.addEventListener("focusin", function () { hover = true; stopTimer(); });
+      show.addEventListener("focusout", function (e) { if (!show.contains(e.relatedTarget)) { hover = false; resume(); } });
+      document.addEventListener("visibilitychange", function () { document.hidden ? halt() : resume(); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          visible = es[es.length - 1].isIntersecting;
+          visible ? resume() : halt();
+        }, { threshold: 0.25 }).observe(show);
+      } else resume();
     });
 
     // Email links: a plain mailto: link does nothing on a PC without an email app (Gmail in the browser,
