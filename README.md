@@ -12,7 +12,7 @@ Plain HTML/CSS/JS, no build step. Theme: "Jade Pebble Morning" (custom; tokens i
   fallback if GitHub can't be reached; add a description and icon (`assets/apps/<App>.webp`) for new apps when convenient.
 - `assets/style.css` – theme, light and dark
 - `assets/site.js` – theme toggle, mobile menu, copy-email button, slideshows
-- `assets/Aijaz-Siddiqui-CV.pdf` – public CV (source: `D:\Aijaz\CV\Website CV.html`)
+- `cv.html` – the CV as a web page (no PDF download)
 
 To change the menu, edit the `<nav>` block in each of the six pages.
 
