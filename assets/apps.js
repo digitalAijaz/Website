@@ -15,7 +15,7 @@
   // <App> in file names and notes: the app's name (Shot-2.1.1.exe, "- Zip 1.1.2: ...")
   // or, in older releases, its id (AijazShot-Setup-1.2.1.exe) / old name ("- AijazLabs FileWrap 1.1.0: ...").
   // Both lead to the card's data-app id. Same table as FILE_NAMES in Shared/aijaz_build.py (apps repo).
-  var IDS = { Reader: "AijazPDFMaster", VidSaver: "AijazVideoGrab", Convert: "AijazOmniConvert",
+  var IDS = { Page: "AijazPDFMaster", Reader: "AijazPDFMaster", VidSaver: "AijazVideoGrab", Convert: "AijazOmniConvert",
               Markdown: "AijazMDForge", Grab: "AijazFileGrab", Booster: "AijazMemManager",
               Tabs: "AijazTabKeeper", Zip: "AijazFileWrap", Passwords: "AijazMasterKey", Pixel: "AijazDrImage" };
   function appId(word) {             // "Zip" / "AijazFileWrap" / "FileWrap" -> "AijazFileWrap"
