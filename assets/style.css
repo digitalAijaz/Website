@@ -637,4 +637,4 @@ tr:last-child td { border-bottom: none; }
 
 /* platform logos, top right of an app card */
 .app-os { margin-left: auto; align-self: flex-start; display: flex; gap: .35rem; flex: none; }
-.app-os svg { width: 30px; height: 30px; padding: 6px; border-radius: 9px; background: #fff; border: 1px solid #0000001f; box-sizing: border-box; }
+.app-os svg { width: 37.5px; height: 37.5px; padding: 7.5px; border-radius: 11px; background: #fff; border: 1px solid #0000001f; box-sizing: border-box; }
