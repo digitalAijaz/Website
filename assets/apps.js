@@ -11,7 +11,7 @@
   // platform logos on each card: Windows for every released app, Linux where the card has a Linux download
   var OS = {
     Windows: '<image href="assets/os-windows.png" width="24" height="24"/>',
-    Linux: '<path fill="#1F2430" d="M12 2c-2.8 0-4.2 2.1-4.2 4.8 0 1.6.1 2.6-.9 4.1C5.6 12.8 4.5 15 4.5 17c0 2.8 3.4 4 7.5 4s7.5-1.2 7.5-4c0-2-1.1-4.2-2.4-6.1-1-1.5-.9-2.5-.9-4.1C16.2 4.1 14.8 2 12 2z"/><ellipse cx="12" cy="15.5" rx="4.2" ry="4.8" fill="#fff"/><circle cx="10.4" cy="6.3" r="1" fill="#fff"/><circle cx="13.6" cy="6.3" r="1" fill="#fff"/><path fill="#F5B800" d="M10 8.3h4L12 10.2zM4.5 19.5c1-2.3 3-2 4.2 0 .8 1.4.3 2.5-1.2 2.5-1.800 0-3.6-1.3-3-2.5zm15 0c-1-2.3-3-2-4.2 0-.8 1.4-.3 2.5 1.2 2.5 1.800 0 3.6-1.3 3-2.5z"/>'
+    Linux: '<image href="assets/os-linux.png" width="24" height="24"/>'
   };
   function markOS() {
     document.querySelectorAll(".app-card").forEach(function (card) {
