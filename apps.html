@@ -66,7 +66,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Downloads and updates</h2>
-        <p class="app-req">Free, no account needed. Made for Windows 10 and 11; Shot also runs on Ubuntu Linux. On Windows, SmartScreen may warn about a new app: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        <p class="app-req">Free, no account needed. Made for Windows 10 and 11; Grab and Shot also run on Ubuntu Linux. On Windows, SmartScreen may warn about a new app: choose <b>More info</b>, then <b>Run anyway</b>.</p>
         <p class="muted app-status">Last updated <time id="app-updated" datetime="2026-12-26">26 Dec 2026</time></p>
       </div>
       <div class="os-tabs" role="group" aria-label="Choose your system">
@@ -157,6 +157,23 @@ Updated 28 Dec 2026</span></div>
             <a class="btn btn-patch app-patch" href="https://github.com/digitalAijaz/AijazLabs-Installers/releases/download/updates-2026.12.28-153134/Grab-1.5.1-patch.exe">Patch Update <span class="app-size">(26 MB)</span></a>
             <small class="app-patch-note">For version 1.2.3 or later. Keeps your settings.</small>
             <div class="app-msg" role="status"><strong>You’re up to date</strong><span>Grab 1.5.1 is the latest version, so there’s nothing to download. Using an older version? Use the Windows Installer instead.</span></div>
+          </div>
+          <div style="margin-top:.8rem">
+            <a class="btn app-linux" href="https://github.com/digitalAijaz/AijazLabs-Installers/releases/download/updates-2026.12.30-120828/Grab-1.5.1-linux-x86_64.tar.gz" style="background:#4F46E5;border-color:#4F46E5;color:#fff">Linux App <span class="app-size">(147 MB)</span></a>
+            <small>Version 1.5.1. Ubuntu 22.04 or newer.</small>
+            <details style="margin-top:.6rem;text-align:left">
+              <summary>How to install on Linux</summary>
+              <p>1. Download the file. Leave it in your Downloads folder.<br>2. Open the Terminal (Ctrl+Alt+T).<br>3. Paste these commands and press Enter.</p>
+              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;padding:.7rem;border-radius:10px;border:1px solid #8884"><code>mkdir -p ~/Apps
+tar xzf ~/Downloads/Grab-1.5.1-linux-x86_64.tar.gz -C ~/Apps
+~/Apps/AijazFileGrab/AijazFileGrab</code></pre>
+              <p>Grab now lives in the <b>Apps</b> folder in your Home folder. Keep that folder; you can delete the downloaded file. To open Grab again, run:</p>
+              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;padding:.7rem;border-radius:10px;border:1px solid #8884"><code>~/Apps/AijazFileGrab/AijazFileGrab</code></pre>
+              <p>Then add the browser extension: the <b>Browser extension...</b> button in Settings shows how. In the folder picker, press Ctrl+L and paste the folder path.</p>
+              <p>Updating: close Grab, then run the commands again.</p>
+              <p>A browser installed as Snap or Flatpak cannot start Grab: open Grab first, or tick <b>Start when you log in</b>.</p>
+              <p>Not on Linux yet: the Update button.</p>
+            </details>
           </div>
           <a class="app-fb" href="support.html?app=Grab&amp;v=1.5.1">Report a bug or request a feature</a>
         </article>
