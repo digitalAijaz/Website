@@ -8,6 +8,24 @@
 // Older releases are named <App>-Setup-<version>.exe / <App>-Patch-<version>-from-<base>.exe and their
 // notes say "- AijazLabs <App> <version>: <text>"; those are read too.
 (function () {
+  // platform logos on each card: Windows for every released app, Linux where the card has a Linux download
+  var OS = {
+    Windows: '<path fill="#0078D4" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/>',
+    Linux: '<path fill="#1F2430" d="M12 2c-2.8 0-4.2 2.1-4.2 4.8 0 1.6.1 2.6-.9 4.1C5.6 12.8 4.5 15 4.5 17c0 2.8 3.4 4 7.5 4s7.5-1.2 7.5-4c0-2-1.1-4.2-2.4-6.1-1-1.5-.9-2.5-.9-4.1C16.2 4.1 14.8 2 12 2z"/><ellipse cx="12" cy="15.5" rx="4.2" ry="4.8" fill="#fff"/><circle cx="10.4" cy="6.3" r="1" fill="#fff"/><circle cx="13.6" cy="6.3" r="1" fill="#fff"/><path fill="#F5B800" d="M10 8.3h4L12 10.2zM4.5 19.5c1-2.3 3-2 4.2 0 .8 1.4.3 2.5-1.2 2.5-1.800 0-3.6-1.3-3-2.5zm15 0c-1-2.3-3-2-4.2 0-.8 1.4-.3 2.5 1.2 2.5 1.800 0 3.6-1.3 3-2.5z"/>'
+  };
+  function markOS() {
+    document.querySelectorAll(".app-card").forEach(function (card) {
+      if (card.querySelector(".app-os") || !card.querySelector(".app-dl")) return;
+      var box = document.createElement("span");
+      box.className = "app-os";
+      box.innerHTML = (card.querySelector(".app-linux") ? ["Windows", "Linux"] : ["Windows"]).map(function (n) {
+        return '<svg viewBox="0 0 24 24" role="img" aria-label="' + n + '"><title>' + n + '</title>' + OS[n] + '</svg>';
+      }).join("");
+      card.querySelector(".app-head").appendChild(box);
+    });
+  }
+  markOS();
+
   var API = "https://api.github.com/repos/digitalAijaz/AijazLabs-Installers/releases?per_page=100";
   var SETUP = /^([A-Za-z0-9]+)-(?:Setup-)?(\d+(?:\.\d+)*)\.exe$/;
   // new: Shot-2.1.1-patch.exe (groups 1, 4); older: Shot-Patch-1.2.3-from-1.2.2.exe (groups 1, 2, 3)
@@ -155,6 +173,7 @@
           fb.href = "support.html?app=" + encodeURIComponent(name) + "&v=" + encodeURIComponent(b.version);
           if (b.date > latest) latest = b.date;
         });
+        markOS();
         var upd = document.getElementById("app-updated");
         if (upd && latest) { upd.textContent = day(latest); upd.setAttribute("datetime", latest.slice(0, 10)); }
       })

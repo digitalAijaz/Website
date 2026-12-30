@@ -634,3 +634,7 @@ tr:last-child td { border-bottom: none; }
   .cv-sec > h2 { border-top: 0; padding-top: 0; margin-bottom: 0.3rem; }
   .cv-skills { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* platform logos, top right of an app card */
+.app-os { margin-left: auto; align-self: flex-start; display: flex; gap: .35rem; flex: none; }
+.app-os svg { width: 30px; height: 30px; padding: 6px; border-radius: 9px; background: #fff; border: 1px solid #0000001f; box-sizing: border-box; }
