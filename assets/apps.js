@@ -21,6 +21,15 @@
   }
   markOS();
 
+  // Windows / Linux tabs: the styles show what belongs to the chosen system
+  var tabs = document.querySelectorAll(".os-tabs button");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t === tab)); });
+      tab.closest("section").setAttribute("data-os", tab.getAttribute("data-os"));
+    });
+  });
+
   var API = "https://api.github.com/repos/digitalAijaz/AijazLabs-Installers/releases?per_page=100";
   var SETUP = /^([A-Za-z0-9]+)-(?:Setup-)?(\d+(?:\.\d+)*)\.exe$/;
   // new: Shot-2.1.1-patch.exe (groups 1, 4); older: Shot-Patch-1.2.3-from-1.2.2.exe (groups 1, 2, 3)

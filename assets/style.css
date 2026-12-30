@@ -639,3 +639,23 @@ tr:last-child td { border-bottom: none; }
 .os-logo { width: 24px; height: 24px; box-sizing: border-box; object-fit: contain; position: absolute; left: .5rem; top: 50%; transform: translateY(-50%); }
 /* logo at the far left, the text stays centred */
 .btn:has(> .os-logo) { position: relative; justify-content: center; text-align: center; padding-left: 2.1rem; padding-right: 2.1rem; gap: .3rem; font-size: .92rem; }
+
+/* Windows / Linux tabs: the chosen one is a light tint with an outline */
+.os-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0 0 1.4rem; }
+.os-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-width: 12rem; padding: .65rem 1.4rem; border-radius: 999px; border: 2px solid #8884; background: var(--card); color: var(--ink); font: 700 1rem var(--font-body); cursor: pointer; }
+.os-tabs button[aria-pressed="true"] { border-color: var(--jade-deep); background: color-mix(in srgb, var(--jade-deep) 14%, var(--card)); }
+.os-tabs img { width: 22px; height: 22px; object-fit: contain; }
+.lx-new { flex: none; margin: 0; font-size: 0.9rem; color: var(--ink); align-self: end; }
+.lx-new b { font: 700 0.9rem var(--font-body); color: var(--jade-deep); margin-right: 0.3rem; }
+.app-card .lx { display: none; }
+section[data-os="linux"] .app-feature,
+section[data-os="linux"] .grid-head,
+section[data-os="linux"] .app-card:not(:has(.app-linux)),
+section[data-os="linux"] .app-act:not(.lx),
+section[data-os="linux"] .app-new,
+section[data-os="linux"] .app-ver { display: none; }
+section[data-os="linux"] .app-card .meta.lx { display: block; white-space: pre-line; line-height: 1.5; }
+section[data-os="linux"] .app-card p.lx { display: block; }
+section[data-os="linux"] .app-card .app-act.lx { display: grid; }
+section[data-os="linux"] .app-grid { grid-template-columns: minmax(0, 26rem); justify-content: center; }
+section[data-os="linux"] .app-note { display: none; }
