@@ -635,6 +635,7 @@ tr:last-child td { border-bottom: none; }
   .cv-skills { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* platform logos, top right of an app card */
-.app-os { margin-left: auto; align-self: flex-start; display: flex; gap: .35rem; flex: none; }
-.app-os svg { width: 37.5px; height: 37.5px; padding: 7.5px; border-radius: 11px; background: #fff; border: 1px solid #0000001f; box-sizing: border-box; }
+/* platform logo inside a download button, no background behind it */
+.os-logo { width: 24px; height: 24px; box-sizing: border-box; object-fit: contain; position: absolute; left: .5rem; top: 50%; transform: translateY(-50%); }
+/* logo at the far left, the text stays centred */
+.btn:has(> .os-logo) { position: relative; justify-content: center; text-align: center; padding-left: 2.1rem; padding-right: 2.1rem; gap: .3rem; font-size: .92rem; }

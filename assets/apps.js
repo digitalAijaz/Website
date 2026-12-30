@@ -1,27 +1,22 @@
 // Apps page: keep every card on the newest version.
 // The page ships with the versions known when it was last edited. On load it reads the release list of
 // digitalAijaz/AijazLabs-Installers and, for each app:
-//   * "Download full app": the highest "<App>-<version>.exe" found;
-//   * "Download patch update": "<App>-<version>-patch.exe" of that same version, if there is one;
+//   * "Windows Installer": the highest "<App>-<version>.exe" found;
+//   * "Patch Update": "<App>-<version>-patch.exe" of that same version, if there is one;
 //     otherwise the button says that this is the latest version;
 //   * "What's new in <version>": the line "- <App> <version>: <text>" in that release's notes.
 // Older releases are named <App>-Setup-<version>.exe / <App>-Patch-<version>-from-<base>.exe and their
 // notes say "- AijazLabs <App> <version>: <text>"; those are read too.
 (function () {
-  // platform logos on each card: Windows for every released app, Linux where the card has a Linux download
-  var OS = {
-    Windows: '<image href="assets/os-windows.png" width="24" height="24"/>',
-    Linux: '<image href="assets/os-linux.png" width="24" height="24"/>'
-  };
+  // platform logo inside each download button
   function markOS() {
-    document.querySelectorAll(".app-card").forEach(function (card) {
-      if (card.querySelector(".app-os") || !card.querySelector(".app-dl")) return;
-      var box = document.createElement("span");
-      box.className = "app-os";
-      box.innerHTML = (card.querySelector(".app-linux") ? ["Windows", "Linux"] : ["Windows"]).map(function (n) {
-        return '<svg viewBox="0 0 24 24" role="img" aria-label="' + n + '"><title>' + n + '</title>' + OS[n] + '</svg>';
-      }).join("");
-      card.querySelector(".app-head").appendChild(box);
+    document.querySelectorAll(".app-dl, .app-patch, .app-linux, .app-eco .btn-primary").forEach(function (btn) {
+      if (btn.querySelector(".os-logo")) return;
+      var img = document.createElement("img");
+      img.src = "assets/os-" + (btn.classList.contains("app-linux") ? "linux" : "windows") + ".png?v=2";
+      img.alt = "";
+      img.className = "os-logo";
+      btn.insertBefore(img, btn.firstChild);
     });
   }
   markOS();
@@ -66,9 +61,9 @@
       '<div class="app-head"><span class="app-tile" aria-hidden="true"></span>' +
       '<div><h3></h3><span class="meta app-ver"></span></div></div>' +
       '<p class="app-desc">New from AijazLabs.</p><p class="app-new"></p>' +
-      '<div class="app-act"><a class="btn btn-primary app-dl">Download full app <span class="app-size"></span></a>' +
+      '<div class="app-act"><a class="btn btn-primary app-dl">Windows Installer <span class="app-size"></span></a>' +
       '<small>For new installs and older versions.</small></div>' +
-      '<div class="app-act"><a class="btn btn-patch app-patch" href="#" data-latest>Download patch update ' +
+      '<div class="app-act"><a class="btn btn-patch app-patch" href="#" data-latest>Patch Update ' +
       '<span class="app-size"></span></a><small class="app-patch-note"></small>' +
       '<div class="app-msg" role="status"><strong>You’re up to date</strong><span></span></div></div>';
     el.querySelector("h3").textContent = label(key);
@@ -76,7 +71,7 @@
     return el;
   }
 
-  // "Download patch update" when there is no patch: show the "You're up to date" note instead
+  // "Patch Update" when there is no patch: show the "You're up to date" note instead
   document.addEventListener("click", function (e) {
     var open = document.querySelectorAll(".app-msg.open");
     var b = e.target.closest && e.target.closest(".app-patch[data-latest]");
@@ -166,7 +161,7 @@
               pb.parentNode.appendChild(msg);
             }
             card.querySelector(".app-msg span").textContent = name + " " + b.version + " is the latest version, " +
-              "so there’s nothing to download. Using an older version? Download the full app instead.";
+              "so there’s nothing to download. Using an older version? Use the Windows Installer instead.";
           }
           var fb = card.querySelector(".app-fb");
           if (!fb) { fb = document.createElement("a"); fb.className = "app-fb"; fb.textContent = "Report a bug or request a feature"; card.appendChild(fb); }
