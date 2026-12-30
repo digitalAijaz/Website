@@ -657,5 +657,4 @@ section[data-os="linux"] .app-ver { display: none; }
 section[data-os="linux"] .app-card .meta.lx { display: block; white-space: pre-line; line-height: 1.5; }
 section[data-os="linux"] .app-card p.lx { display: block; }
 section[data-os="linux"] .app-card .app-act.lx { display: grid; }
-section[data-os="linux"] .app-grid { grid-template-columns: minmax(0, 26rem); justify-content: center; }
 section[data-os="linux"] .app-note { display: none; }
