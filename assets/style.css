@@ -501,6 +501,10 @@ tr:last-child td { border-bottom: none; }
 /* AijazLabs page: logo beside the heading */
 .lab-title { display: flex; align-items: center; gap: 1rem; }
 .lab-title img { width: clamp(64px, 9vw, 96px); height: auto; flex: none; }
+/* green dot on i, blue dot on j: the top of each letter takes the dot colour */
+.lab-title [class^="dot-"] { background: linear-gradient(var(--dot) .49em, currentColor .49em); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.lab-title .dot-i { --dot: #10B981; }
+.lab-title .dot-j { --dot: #2F80ED; }
 .app-head h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
 .app-what { display: block; color: var(--jade-deep); font-weight: 600; font-size: 0.95rem; line-height: 1.3; margin-bottom: 0.15rem; }
 .app-tag { font: 600 0.75rem var(--font-body); padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--dawn-wash); color: var(--tag-ink); border: 1px solid var(--dawn); }
