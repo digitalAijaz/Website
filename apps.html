@@ -829,7 +829,21 @@ Updated 31 Dec 2026</span></div>
             <a class="btn btn-primary app-dl" href="https://github.com/digitalAijaz/PilotISM/releases/download/v1.0.0/PilotISM-1.0.0.exe">Windows Installer <span class="app-size">(237 MB)</span></a>
             <small>Windows 10 or 11, 64-bit. <a href="https://github.com/digitalAijaz/PilotISM" target="_blank" rel="noopener">Details and licences</a>.</small>
           </div>
-          <div class="app-act"></div>
+          <div class="app-act lx">
+            <a class="btn app-linux" href="https://github.com/digitalAijaz/PilotISM/releases/download/v1.0.0/PilotISM-1.0.0-linux-x86_64.tar.gz" style="background:#4F46E5;border-color:#4F46E5;color:#fff">Linux App <span class="app-size">(315 MB)</span></a>
+            <small>Version 1.0.0. Ubuntu 22.04 or newer.</small>
+            <details style="margin-top:.6rem;text-align:left">
+              <summary>How to install on Linux</summary>
+              <p>1. Download the file. Leave it in your Downloads folder.<br>2. Open the Terminal (Ctrl+Alt+T).<br>3. Paste these commands and press Enter.</p>
+              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;padding:.7rem;border-radius:10px;border:1px solid #8884"><code>sudo apt install libportaudio2 libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-xkb1
+mkdir -p ~/Apps
+tar xzf ~/Downloads/PilotISM-1.0.0-linux-x86_64.tar.gz -C ~/Apps
+~/Apps/PilotISM/PilotISM</code></pre>
+              <p>PilotISM now lives in the <b>Apps</b> folder in your Home folder. Keep that folder; you can delete the downloaded file. To open PilotISM again, run:</p>
+              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;padding:.7rem;border-radius:10px;border:1px solid #8884"><code>~/Apps/PilotISM/PilotISM</code></pre>
+              <p>For a USB radio or flight controller, run <code>sudo usermod -aG dialout $USER</code> once and restart the PC.</p>
+            </details>
+          </div>
           <a class="app-fb" href="support.html?app=PilotISM&amp;v=1.0.0">Report a bug or request a feature</a>
         </article>
         <article class="card app-card" data-app="AijazDrImage">
